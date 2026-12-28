@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="build" content="1798494120270">
+<meta name="build" content="1798495279978">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -420,6 +420,11 @@ html[data-th=dark] .ytbtn{background:#a8132b}
 .outline details,details{margin-bottom:14px}
 .sec{margin-top:28px}
 .verse,.big{margin-bottom:20px}
+/* compact Big Idea */
+.big::before{display:none}
+.big{font-size:1.08em;line-height:1.42;font-weight:500;padding:11px 16px 13px;border-left-width:5px;border-radius:6px 14px 14px 6px;margin-bottom:14px}
+.big>b:first-child{margin-bottom:3px}
+.big>b:not(:first-child){display:inline;font:inherit;font-weight:700;letter-spacing:normal;text-transform:none;color:inherit;margin:0}
 .upd{text-align:center;margin:32px 0 8px}
 .upd button{font:600 14px -apple-system,system-ui,sans-serif;min-height:44px;padding:10px 20px;border-radius:22px;border:1px solid var(--rule);background:var(--btn);color:var(--ink)}
 .upd span{display:block;font:13px -apple-system,system-ui,sans-serif;color:var(--mut);margin-top:8px;min-height:18px}
@@ -1039,7 +1044,7 @@ S.forEach(function(s,i){
 /* Big Idea word-by-word reveal */
 (function(){
  var reduce=false;try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
- if(reduce||!('IntersectionObserver' in window))return;
+ return; /* Big Idea word-by-word reveal turned off */
  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.3});
  [].forEach.call(document.querySelectorAll('.big'),function(el){
   var n=0,tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),nodes=[],t;
