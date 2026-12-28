@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="build" content="1798492409103">
+<meta name="build" content="1798492486196">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1493,11 +1493,6 @@ main.addEventListener('click',function(e){var r=e.target.closest('.vr');if(r)ope
   var p=fj('https://bolls.life/get-text/BSB/'+n+'/'+c+'/').then(function(a){
     if(!Array.isArray(a)||!a.length)throw 0;
     return {src:'Berean Standard Bible',vs:a.map(function(x){return {v:+x.verse,t:ct(x.text)}})}
-  }).catch(function(){
-    return fj('https://bible-api.com/'+encodeURIComponent(VB[n-1]+' '+c)+'?translation=web').then(function(j){
-      if(!j||!j.verses||!j.verses.length)throw 0;
-      return {src:j.translation_name||'World English Bible',vs:j.verses.map(function(x){return {v:+x.verse,t:ct(x.text)}})}
-    })
   });
   CH[k]=p;p.catch(function(){delete CH[k]});return p;
  }
@@ -1544,7 +1539,7 @@ main.addEventListener('click',function(e){var r=e.target.closest('.vr');if(r)ope
   Promise.all(list.map(function(x){return one(x.book,x.rest).catch(function(){return null})})).then(function(rs){
    if(my!==tok)return;
    var ok=rs.filter(Boolean);
-   if(!ok.length){box.className='vt er';box.textContent='Verse text isn’t available right now. Use the link below to read it.';return}
+   if(!ok.length){box.className='vt er';box.textContent='Verse text isn’t available right now. Read it in the ESV with the link below.';return}
    box.className='vt';box.innerHTML='';
    rs.forEach(function(r,i){if(!r)return;if(list.length>1){var h=document.createElement('span');h.className='vh';h.textContent=bkOut(list[i].book)+' '+list[i].rest.replace(/-/g,'–');box.appendChild(h)}box.appendChild(r.f)});
    sb.textContent=ok[0].src;sb.style.display='block';
