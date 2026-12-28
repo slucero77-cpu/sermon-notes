@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="build" content="1798493466716">
+<meta name="build" content="1798494120270">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1656,9 +1656,9 @@ function jmpOpen(){if(typeof view!=='number')return;var sm=S[view],es=LG==='es';
    if(b&&b.dataset.t){var t=b.dataset.t;jmpClose();setTimeout(function(){if(t==='q'){tabTo(true)}else if(t==='mn'){tabTo('n')}else if(/^\d+$/.test(t)){jumpTo(+t)}else{jumpTo(t)}},60)}})}
  d.setAttribute('aria-label',es?'Secciones':'Sections');
  var h='<div class="jc"><div class="jh"><b>'+(es?'Ir a una sección':'Jump to a section')+'</b><button type="button" class="jx" aria-label="'+(es?'Cerrar':'Close')+'">×</button></div><div class="jl">'
-  +'<button type="button" data-t="dt'+view+'"><span class="tn">★</span><span class="tt">'+(es?'Puntos clave':'Key takeaways')+'</span></button>'
-  +'<button type="button" data-t="ds'+view+'"><span class="tn">✎</span><span class="tt">'+(es?'Escrituras clave':'Key scriptures')+'</span></button>';
+  +'<button type="button" data-t="dt'+view+'"><span class="tn">★</span><span class="tt">'+(es?'Puntos clave':'Key takeaways')+'</span></button>';
  sm.secs.forEach(function(x,k){h+='<button type="button" data-t="'+k+'"><span class="tn">'+(k+1)+'</span><span class="tt">'+x.t+'</span>'+'</button>'});
+ h+='<button type="button" data-t="ds'+view+'"><span class="tn">✎</span><span class="tt">'+(es?'Escrituras clave':'Key scriptures')+'</span></button>';
  h+='<button type="button" data-t="q" class="jq"><span class="tn">?</span><span class="tt">'+(es?'Preguntas':'Questions')+'</span></button><button type="button" data-t="mn" class="jq"><span class="tn">✎</span><span class="tt">'+(es?'Mis notas':'My notes')+'</span></button></div></div>';
  d.innerHTML=h;d.style.display='flex'}
 function jmpClose(){var d=document.getElementById('jmpd');if(d)d.style.display='none'}
