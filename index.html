@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="build" content="1798492486196">
+<meta name="build" content="1798493466716">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1585,6 +1585,13 @@ main.addEventListener('click',function(e){var r=e.target.closest('.vr');if(r)ope
   });
  }
  try{inline()}catch(e){}
+ /* tapping "Read in the ESV: <passage>" under the key verse opens the same popup (the popup has the ESV link) */
+ main.addEventListener('click',function(e){
+  var l=e.target.closest&&e.target.closest('.vlink a:not(.blb)');if(!l||LG!=='en')return;
+  var m=/^(.+?)\s+(\d+(?::.+)?)$/.exec(l.textContent.replace(/[\s\u2197]+$/,'').trim());if(!m)return;
+  var bk=bkEn(m[1]);if(!bk||VB.indexOf(bk)<0)return;
+  e.preventDefault();VI=true;openRef(bk,m[2]);
+ },true);
 })();
 /*VT-END*/
 main.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('vr')){e.preventDefault();openSh(+e.target.dataset.i,+e.target.dataset.v)}});
