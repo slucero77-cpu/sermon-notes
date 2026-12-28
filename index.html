@@ -1004,14 +1004,14 @@ S.forEach(function(s,i){
  var vl=linkRef(s.vref||s.ref);
  h+='<div class="verse"><b>'+s.ref+'</b>'+s.verse+(vl.indexOf('href')>=0?'<span class="vlink">'+(LG==='es'?'Leer en la LBLA: ':'Read in the ESV: ')+vl+' ↗'+(function(){var b=blbLink(s.vref||s.ref,'Blue Letter Bible ↗');return b?' · '+b:''})()+'</span>':'')+'</div><div class="big"><b>Big Idea</b>'+s.big+'</div>';
  h+='<details open id="dt'+i+'"><summary>Key takeaways</summary><div class="body"><ul>'+li(s.take)+'</ul></div></details>';
- h+='<details id="ds'+i+'"><summary>Key scriptures ('+s.scr.length+')</summary><div class="body">'+s.scr.map(function(v,vi){return '<div class="vr" data-i="'+i+'" data-v="'+vi+'" role="button" tabindex="0"><b>'+v[0]+'</b><span>'+v[1]+'</span></div>'}).join('')+'</div></details>';
+ var ksb='<details id="ds'+i+'"><summary>Key scriptures ('+s.scr.length+')</summary><div class="body">'+s.scr.map(function(v,vi){return '<div class="vr" data-i="'+i+'" data-v="'+vi+'" role="button" tabindex="0"><b>'+v[0]+'</b><span>'+v[1]+'</span></div>'}).join('')+'</div></details>';
  h+='<div class="sec">Outline<span class="tools"><button data-x="open">Expand all</button><button data-x="close">Collapse</button><button data-x="auto" class="aob" aria-pressed="true">Auto-open: On</button></span></div><div class="outline">';
  s.secs.forEach(function(x,k){
   h+='<details id="d'+i+'_'+k+'"><summary><span class="n">'+(k+1)+'</span>'+x.t+'</summary><div class="body">'+(s.yt&&x.s!=null?ytLink(s.yt,x.s,'▶ '+(LG==='es'?'Ver esta parte':'Watch this part')+' · '+fmtT(x.s)+(s.secs[k+1]&&s.secs[k+1].s!=null?'–'+fmtT(s.secs[k+1].s):(LG==='es'?' hasta el final':' to end'))):'')+x.h+'</div></details>';
   IDX.push({i:i,k:k,L:'Outline',t:x.t,x:strip(x.t+' '+x.h)});
  });
  h+='</div>';
- h+='<p class="gref">'+s.ref+'</p><div class="qsec"><div class="qtabs" role="tablist"><button type="button" role="tab" data-qt="q" aria-selected="true">'+(LG==='es'?'Preguntas de discusión':'Discussion Questions')+'</button><button type="button" role="tab" data-qt="n" aria-selected="false">'+(LG==='es'?'Mis notas':'My Notes')+'</button></div><button class="qgo" type="button">Open discussion questions ›</button>';
+ h+=ksb;h+='<p class="gref">'+s.ref+'</p><div class="qsec"><div class="qtabs" role="tablist"><button type="button" role="tab" data-qt="q" aria-selected="true">'+(LG==='es'?'Preguntas de discusión':'Discussion Questions')+'</button><button type="button" role="tab" data-qt="n" aria-selected="false">'+(LG==='es'?'Mis notas':'My Notes')+'</button></div><button class="qgo" type="button">Open discussion questions ›</button>';
  if(s.qa){
   h+='<div class="sec">Discussion Questions<span class="tools">'+(LEADER?'<button data-lead="'+i+'">Lead</button><button data-pk="'+i+'">★ Picks</button>':'')+'<button data-copy="'+i+'">'+(LEADER?'Copy':'Copy questions')+'</button>'+(LEADER?'<button data-x="auto" class="aob" aria-pressed="true">Auto-open: On</button><button data-qz="-1" aria-label="Smaller question text">A−</button><button data-qz="1" aria-label="Larger question text">A+</button>':'')+'</span></div><details open id="dq'+i+'"><summary>10 questions with sermon notes</summary><div class="body">'+s.qa.map(function(o,n){return '<div class="qa" data-qn="'+n+'">'+(LEADER?'<button class="qstar" data-qs="'+i+','+n+'" aria-label="Pick this question">☆</button>':'')+'<div class="qq">'+(n+1)+'. '+qL(o.q,s)+'</div>'+(o.a?'<details><summary>What the sermon says</summary><div class="body"><p>'+o.a+'</p></div></details>':'')+'</div>'}).join('')+'</div></details>';
  } else {
@@ -1748,7 +1748,7 @@ var es=LG==='es';
 var b=document.createElement('button');b.id='btt';b.type='button';b.setAttribute('aria-label',es?'Volver arriba':'Back to top');
 b.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
 document.body.appendChild(b);
-[].forEach.call(document.querySelectorAll('.sermon'),function(el,k){var o=el.querySelector('.outline');if(o&&!el.querySelector('.kr'))o.insertAdjacentHTML('afterend',krCard(k))});
+[].forEach.call(document.querySelectorAll('.sermon'),function(el,k){var o=el.querySelector('details[id^="ds"]')||el.querySelector('.outline');if(o&&!el.querySelector('.kr'))o.insertAdjacentHTML('afterend',krCard(k))});
 function bt(){var on=typeof view==='number'&&view>=0&&window.scrollY>900;b.classList.toggle('on',on)}
 window.addEventListener('scroll',bt,{passive:true});
 b.addEventListener('click',function(){var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:rm?'auto':'smooth'})});
