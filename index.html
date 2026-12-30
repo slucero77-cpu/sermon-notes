@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="build" content="1798495279978">
+<meta name="build" content="1798612375018">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1475,6 +1475,27 @@ function openRef(book,rest){
 main.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.vq');if(!a)return;e.preventDefault();openRef(a.dataset.bk,a.dataset.rest)});
 main.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('vq')){e.preventDefault();openRef(e.target.dataset.bk,e.target.dataset.rest)}});
 main.addEventListener('click',function(e){var r=e.target.closest('.vr');if(r)openSh(+r.dataset.i,+r.dataset.v)});
+/*SRCH-START*/
+(function(){
+ /* search bar hidden; a small search button next to the menu button opens it */
+ var st=document.createElement('style');
+ st.textContent='.search{display:none}body.sOpen .search{display:block}';
+ document.head.appendChild(st);
+ var fs=document.querySelector('.fs'),mnu=document.getElementById('mnu');
+ if(!fs||document.getElementById('sbn'))return;
+ var b=document.createElement('button');b.id='sbn';b.type='button';b.setAttribute('aria-label','Search all sermons');b.setAttribute('aria-expanded','false');
+ b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
+ fs.insertBefore(b,mnu||null);
+ function open(){document.body.classList.add('sOpen');b.setAttribute('aria-expanded','true');setTimeout(function(){qin.focus()},30)}
+ function close(){document.body.classList.remove('sOpen');b.setAttribute('aria-expanded','false');if(qin.value){qin.value='';qin.dispatchEvent(new Event('input'))}qin.blur()}
+ b.addEventListener('click',function(){document.body.classList.contains('sOpen')?close():open()});
+ document.addEventListener('keydown',function(e){
+  var t=e.target&&e.target.tagName;
+  if(e.key==='/'&&t!=='INPUT'&&t!=='TEXTAREA'&&!e.metaKey&&!e.ctrlKey)document.body.classList.add('sOpen');
+  else if(e.key==='Escape'&&e.target===qin)close();
+ },true);
+})();
+/*SRCH-END*/
 /*VT-START*/
 (function(){
  var VB=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalm','Proverbs','Ecclesiastes','Song of Solomon','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation'];
